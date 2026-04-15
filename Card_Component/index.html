@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서하늘 영어 - 단 한 명을 위한 기준</title>
+    
+    <!-- Premium Fonts: Pretendard for Korean, Satoshi for English Display -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify (Solar Icons Only) -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'system-ui', 'sans-serif'],
+                        display: ['Satoshi', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        zinc: {
+                            50: '#fafafa',
+                            100: '#f4f4f5',
+                            200: '#e4e4e7',
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                            500: '#71717a',
+                            600: '#52525b',
+                            700: '#3f3f46',
+                            800: '#27272a',
+                            900: '#18181b',
+                            950: '#09090b',
+                        }
+                    },
+                    transitionTimingFunction: {
+                        'supanova': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    },
+                    boxShadow: {
+                        'bezel': '0 1px 2px 0 rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.8)',
+                        'bezel-dark': '0 4px 24px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.zinc.900');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography Rules for Korean */
+        .keep-all { word-break: keep-all; }
+        
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.background'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.zinc.300'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.zinc.400'); }
+
+        /* Animation Classes */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Card Hover State */
+        .premium-card-hover {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Subtle Noise Overlay for Dark Sections */
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-zinc-900 selection:text-white">
+
+    <!-- Header (Static/Sticky, High Trust) -->
+    <header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-zinc-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-lg font-bold tracking-tight text-zinc-950 flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center border border-zinc-200 group-hover:bg-zinc-200 transition-colors">
+                    <iconify-icon icon="solar:book-bookmark-bold-duotone" class="text-zinc-900 text-lg"></iconify-icon>
+                </div>
+                서하늘 영어
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-zinc-500">
+                <a href="#about" class="hover:text-zinc-950 transition-colors duration-300">철학</a>
+                <a href="#curriculum" class="hover:text-zinc-950 transition-colors duration-300">커리큘럼</a>
+                <a href="#reviews" class="hover:text-zinc-950 transition-colors duration-300">성장 후기</a>
+            </nav>
+            
+            <a href="#consult" class="bg-zinc-950 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-zinc-800 hover:scale-[1.02] active:scale-[0.98] transition-supanova duration-300 flex items-center gap-2 group shadow-sm">
+                무료 상담 신청
+                <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Clean, Minimal, High Conversion) -->
+    <section class="relative pt-20 pb-24 lg:pt-32 lg:pb-32 overflow-hidden bg-surface border-b border-zinc-100">
+        <!-- Minimal Grid Background -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left: Typography -->
+                <div class="lg:col-span-7 flex flex-col items-start text-left">
+                    <div class="reveal-up inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-zinc-900 animate-pulse"></span>
+                        Private Tutoring Standard
+                    </div>
+                    
+                    <h1 class="reveal-up text-[2.75rem] sm:text-6xl lg:text-[4.5rem] font-bold tracking-tight leading-[1.1] text-zinc-950 keep-all mb-6" style="transition-delay: 100ms;">
+                        단 한 명을 위한,<br>
+                        <span class="text-zinc-400">타협 없는</span> 영어의 기준.
+                    </h1>
+                    
+                    <p class="reveal-up text-lg text-zinc-500 leading-relaxed max-w-lg keep-all mb-10 font-medium" style="transition-delay: 200ms;">
+                        12년의 현장 경험과 데이터로 증명합니다. 학생 고유의 학습 패턴을 분석하여, 단순한 성적 향상을 넘어선 근본적인 사고력을 길러냅니다.
+                    </p>
+                    
+                    <div class="reveal-up flex flex-col sm:flex-row gap-3 w-full sm:w-auto" style="transition-delay: 300ms;">
+                        <a href="#consult" class="flex items-center justify-center gap-3 bg-zinc-950 text-white px-8 py-4 rounded-xl text-[15px] font-bold hover:bg-zinc-800 hover:scale-[1.02] active:scale-[0.98] transition-supanova duration-300 shadow-md">
+                            1:1 무료 진단받기
+                            <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+                        </a>
+                        <a href="#curriculum" class="flex items-center justify-center px-8 py-4 rounded-xl text-[15px] font-semibold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 transition-colors shadow-sm">
+                            커리큘럼 확인
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Asset (Double Bezel Design) -->
+                <div class="lg:col-span-5 relative reveal-up" style="transition-delay: 400ms;">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-100 shadow-bezel p-2">
+                        <div class="relative w-full h-full rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" alt="Professional Tutor" class="w-full h-full object-cover scale-105 hover:scale-100 transition-supanova duration-1000" loading="lazy">
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Data Badge -->
+                    <div class="absolute -bottom-6 -left-6 sm:-left-10 bg-white p-5 rounded-xl shadow-lg border border-zinc-100 flex items-center gap-4 z-20 hover:-translate-y-1 transition-supanova duration-300">
+                        <div class="w-12 h-12 rounded-lg bg-zinc-50 border border-zinc-100 text-zinc-900 flex items-center justify-center">
+                            <iconify-icon icon="solar:chart-square-bold-duotone" class="text-2xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-zinc-500 font-bold tracking-wider uppercase mb-0.5">Average Growth</p>
+                            <p class="text-2xl font-display font-bold text-zinc-950 leading-none">2.1<span class="text-sm font-sans font-semibold text-zinc-500 ml-1">등급 향상</span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF (Organic Numbers, Clean Layout) -->
+    <section class="py-10 bg-surface border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:divide-x md:divide-zinc-200/50 text-center">
+                <div class="reveal-up px-4">
+                    <p class="font-display text-4xl font-bold text-zinc-950 mb-1">12<span class="text-2xl text-zinc-400">년</span></p>
+                    <p class="text-[13px] font-semibold text-zinc-500 tracking-wide">대치동 현장 강의 경력</p>
+                </div>
+                <div class="reveal-up px-4" style="transition-delay: 100ms;">
+                    <p class="font-display text-4xl font-bold text-zinc-950 mb-1">534<span class="text-2xl text-zinc-400">명</span></p>
+                    <p class="text-[13px] font-semibold text-zinc-500 tracking-wide">누적 1:1 밀착 지도</p>
+                </div>
+                <div class="reveal-up px-4" style="transition-delay: 200ms;">
+                    <p class="font-display text-4xl font-bold text-zinc-950 mb-1">4.9<span class="text-2xl text-zinc-400">/5.0</span></p>
+                    <p class="text-[13px] font-semibold text-zinc-500 tracking-wide">수강생 최종 만족도</p>
+                </div>
+                <div class="reveal-up px-4" style="transition-delay: 300ms;">
+                    <p class="font-display text-4xl font-bold text-zinc-950 mb-1">94<span class="text-2xl text-zinc-400">%</span></p>
+                    <p class="text-[13px] font-semibold text-zinc-500 tracking-wide">목표 등급 달성률</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (Asymmetric, Clean Typography) -->
+    <section id="about" class="py-24 md:py-32 relative bg-background overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+                
+                <!-- Left: Content -->
+                <div class="w-full lg:w-1/2 order-2 lg:order-1">
+                    <div class="reveal-up flex items-center gap-2 text-zinc-900 font-bold tracking-widest text-xs uppercase mb-4">
+                        <iconify-icon icon="solar:user-id-bold-duotone" class="text-lg text-zinc-400"></iconify-icon>
+                        Philosophy
+                    </div>
+                    <h2 class="reveal-up text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 keep-all leading-[1.2] mb-8">
+                        학생의 고유한 호흡을<br>이해하는 것, 변화의 시작입니다.
+                    </h2>
+                    
+                    <div class="space-y-6 relative border-l-2 border-zinc-200 pl-6 ml-2">
+                        <p class="reveal-up text-[17px] text-zinc-600 leading-relaxed keep-all font-medium">
+                            "같은 학년, 같은 점수라도 아이들이 영어를 어려워하는 근본적인 이유는 모두 다릅니다. 단어의 뉘앙스를 놓치는지, 문장 구조 파악이 안 되는지 정확히 진단하는 것이 교육의 첫걸음입니다."
+                        </p>
+                        <p class="reveal-up text-[17px] text-zinc-600 leading-relaxed keep-all font-medium">
+                            천편일률적인 공장형 커리큘럼은 지양합니다. 학생 한 명의 속도에 맞춘 섬세한 티칭과 매 수업 제공되는 밀착 리포트로 진짜 실력이 자라는 과정을 증명합니다.
+                        </p>
+                    </div>
+
+                    <div class="reveal-up mt-12 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200">
+                                <iconify-icon icon="solar:check-read-bold" class="text-zinc-800 text-sm"></iconify-icon>
+                            </div>
+                            <span class="text-zinc-800 font-semibold text-[15px] keep-all">현재 수준 정밀 진단</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200">
+                                <iconify-icon icon="solar:route-bold" class="text-zinc-800 text-sm"></iconify-icon>
+                            </div>
+                            <span class="text-zinc-800 font-semibold text-[15px] keep-all">목표 기반 맞춤 로드맵</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200">
+                                <iconify-icon icon="solar:target-bold" class="text-zinc-800 text-sm"></iconify-icon>
+                            </div>
+                            <span class="text-zinc-800 font-semibold text-[15px] keep-all">취약점 중심 집중 공략</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center shrink-0 border border-zinc-200">
+                                <iconify-icon icon="solar:document-text-bold" class="text-zinc-800 text-sm"></iconify-icon>
+                            </div>
+                            <span class="text-zinc-800 font-semibold text-[15px] keep-all">매 수업 직후 상세 리포트</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Overlapping Clean Images -->
+                <div class="w-full lg:w-1/2 order-1 lg:order-2 relative h-[450px] lg:h-[550px] reveal-up">
+                    <div class="absolute top-0 right-0 w-[75%] h-[80%] rounded-2xl overflow-hidden shadow-lg border border-zinc-200/50 z-20">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80" alt="Teaching environment" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-[55%] h-[55%] rounded-2xl overflow-hidden shadow-xl z-30 border-4 border-background">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Study materials" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM SECTION (Dark Bento Grid, Premium Agency Feel) -->
+    <section id="curriculum" class="py-24 md:py-32 bg-zinc-950 text-white relative border-y border-zinc-900">
+        <!-- Noise Texture -->
+        <div class="absolute inset-0 noise-bg z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-16 md:mb-20 reveal-up">
+                <span class="text-zinc-500 font-display font-bold tracking-widest text-sm uppercase mb-3 block">Systematic Approach</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight keep-all leading-[1.2]">
+                    결과로 증명하는<br>체계적 4-Step 학습 로드맵.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-min">
+                
+                <!-- Card 1: Large Span (Col 1-7, Row 1-2) -->
+                <div class="reveal-up md:col-span-7 md:row-span-2 bg-white/[0.03] border border-white/10 rounded-2xl p-8 lg:p-10 flex flex-col justify-between group hover:bg-white/[0.04] transition-colors duration-500 shadow-bezel-dark">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center mb-8">
+                            <iconify-icon icon="solar:user-speak-rounded-bold-duotone" class="text-zinc-300 text-2xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl lg:text-3xl font-bold mb-4 keep-all text-white">완벽한 1:1 개별 맞춤 수업</h3>
+                        <p class="text-zinc-400 text-[16px] leading-relaxed keep-all max-w-md">
+                            다수의 학생 틈에 섞여 듣기만 하는 수업이 아닙니다. 학생의 성향, 이해도, 목표에 맞춰 매 순간 호흡하며 진행되는 능동적인 개별 맞춤 학습을 설계합니다.
+                        </p>
+                    </div>
+                    <div class="mt-12 flex justify-end">
+                        <p class="font-display text-6xl text-zinc-800 font-black group-hover:text-zinc-700 transition-colors duration-500">01</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Top Right (Col 8-12) -->
+                <div class="reveal-up md:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-8 flex flex-col justify-between group hover:bg-white/[0.04] transition-colors duration-500 shadow-bezel-dark" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+                                <iconify-icon icon="solar:ruler-cross-pen-bold-duotone" class="text-zinc-300 text-xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-bold keep-all text-white">정밀 수준 진단</h3>
+                        </div>
+                        <p class="text-zinc-400 text-[15px] leading-relaxed keep-all">
+                            감에 의존하지 않습니다. 데이터 기반의 자체 테스트를 통해 취약 파트를 명확히 분석하고 시작점을 설정합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <p class="font-display text-4xl text-zinc-800 font-black group-hover:text-zinc-700 transition-colors duration-500">02</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Middle Right (Col 8-12) -->
+                <div class="reveal-up md:col-span-5 bg-white/[0.03] border border-white/10 rounded-2xl p-8 flex flex-col justify-between group hover:bg-white/[0.04] transition-colors duration-500 shadow-bezel-dark" style="transition-delay: 200ms;">
+                    <div>
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+                                <iconify-icon icon="solar:document-add-bold-duotone" class="text-zinc-300 text-xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-bold keep-all text-white">실시간 밀착 리포트</h3>
+                        </div>
+                        <p class="text-zinc-400 text-[15px] leading-relaxed keep-all">
+                            매 수업 종료 후, 학부모님과 학생에게 오늘 배운 내용과 보완할 점을 투명하고 상세하게 리포트합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <p class="font-display text-4xl text-zinc-800 font-black group-hover:text-zinc-700 transition-colors duration-500">03</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Full Bottom (Col 1-12) -->
+                <div class="reveal-up md:col-span-12 bg-white/[0.03] border border-white/10 rounded-2xl p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-8 group hover:bg-white/[0.04] transition-colors duration-500 shadow-bezel-dark" style="transition-delay: 300ms;">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+                                <iconify-icon icon="solar:book-bookmark-bold-duotone" class="text-zinc-300 text-2xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-2xl font-bold keep-all text-white">자체 제작 시크릿 교재</h3>
+                        </div>
+                        <p class="text-zinc-400 text-[16px] leading-relaxed keep-all max-w-3xl">
+                            시중 교재의 한계를 넘습니다. 다년간의 데이터가 축적된 고유의 학습 자료로, 각 학교별 내신 특성과 수능의 트렌드를 가장 효율적으로 대비합니다.
+                        </p>
+                    </div>
+                    <div class="font-display text-7xl text-zinc-800 font-black hidden md:block group-hover:text-zinc-700 transition-colors duration-500">
+                        04
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION (Clean Masonry, Real Names) -->
+    <section id="reviews" class="py-24 md:py-32 relative bg-surface border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 md:mb-20 reveal-up">
+                <span class="text-zinc-500 font-display font-bold tracking-widest text-sm uppercase mb-3 block">Real Growth</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 keep-all leading-tight mb-4">
+                    숫자가 아닌, 변화로 증명합니다.
+                </h2>
+                <p class="text-zinc-500 text-[17px]">수강생과 학부모님이 직접 경험한 성장의 기록입니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                
+                <!-- Review 1 -->
+                <div class="reveal-up bg-background border border-zinc-200 rounded-2xl p-8 flex flex-col justify-between h-full premium-card-hover shadow-sm">
+                    <div>
+                        <div class="flex gap-1 mb-6 text-zinc-300">
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                        </div>
+                        <p class="text-zinc-700 text-[16px] leading-relaxed mb-8 keep-all font-medium">
+                            "아이가 영어를 암기 과목으로만 생각하고 힘들어했는데, 선생님 수업 이후로 문장 구조를 이해하고 스스로 해석하는 재미를 느끼게 되었습니다. 맞춤형 숙제와 꼼꼼한 관리 덕분에 마음이 놓입니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-zinc-200/60 pt-6 mt-auto">
+                        <div class="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-700 font-bold text-sm">하</div>
+                        <div>
+                            <p class="font-bold text-zinc-900 text-sm">하윤서 학부모님</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">중학교 2학년 수강생</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 (Shifted down slightly) -->
+                <div class="reveal-up bg-white border border-zinc-200 rounded-2xl p-8 flex flex-col justify-between h-full md:mt-8 premium-card-hover shadow-sm" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="flex gap-1 mb-6 text-zinc-300">
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                        </div>
+                        <p class="text-zinc-700 text-[16px] leading-relaxed mb-8 keep-all font-medium">
+                            "대형 학원에서는 질문하기도 눈치 보였는데, 1:1로 제 약점만 정확히 짚어주시니까 실력이 느는 게 체감돼요. 4개월 만에 모의고사 2등급 올랐습니다. 진짜 강력 추천합니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-zinc-200/60 pt-6 mt-auto">
+                        <div class="w-10 h-10 rounded-full bg-zinc-900 text-white flex items-center justify-center font-bold text-sm shadow-sm">박</div>
+                        <div>
+                            <p class="font-bold text-zinc-900 text-sm">박도현 학생</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">고등학교 1학년</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="reveal-up bg-background border border-zinc-200 rounded-2xl p-8 flex flex-col justify-between h-full premium-card-hover shadow-sm" style="transition-delay: 200ms;">
+                    <div>
+                        <div class="flex gap-1 mb-6 text-zinc-300">
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                            <iconify-icon icon="solar:star-bold" class="text-zinc-800 text-[18px]"></iconify-icon>
+                        </div>
+                        <p class="text-zinc-700 text-[16px] leading-relaxed mb-8 keep-all font-medium">
+                            "매 수업이 끝나고 보내주시는 카톡 피드백이 정말 구체적입니다. 아이가 오늘 어떤 부분을 잘했고, 어디를 보완해야 하는지 학부모도 명확하게 알 수 있어서 신뢰가 갑니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-zinc-200/60 pt-6 mt-auto">
+                        <div class="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-700 font-bold text-sm">이</div>
+                        <div>
+                            <p class="font-bold text-zinc-900 text-sm">이지훈 학부모님</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">초등학교 6학년 수강생</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION (High Contrast, Bold) -->
+    <section id="consult" class="py-24 md:py-32 relative bg-zinc-950 overflow-hidden">
+        <!-- Subtle noise and glow -->
+        <div class="absolute inset-0 noise-bg z-0"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-zinc-800/30 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <div class="max-w-3xl mx-auto px-4 text-center relative z-10">
+            <h2 class="reveal-up text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 keep-all leading-tight">
+                결과를 바꾸는 마지막 선택,<br>지금 시작하세요.
+            </h2>
+            <p class="reveal-up text-[17px] text-zinc-400 mb-12 keep-all font-medium" style="transition-delay: 100ms;">
+                현재 학습 상태를 진단하고 가장 효율적인 성적 향상 로드맵을 제시해 드립니다.
+            </p>
+            
+            <div class="reveal-up flex justify-center" style="transition-delay: 200ms;">
+                <a href="#" class="group relative inline-flex items-center justify-center gap-3 bg-white text-zinc-950 px-10 py-5 rounded-xl text-lg font-bold hover:bg-zinc-100 hover:scale-[1.02] active:scale-[0.98] transition-supanova duration-300 shadow-xl">
+                    무료 학습 진단 신청하기
+                    <iconify-icon icon="solar:arrow-right-linear" class="text-xl group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+            <p class="reveal-up text-[13px] text-zinc-500 mt-6 font-medium" style="transition-delay: 300ms;">*상담은 무료로 진행되며, 무리한 등록을 강요하지 않습니다.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER (Minimal & Clean) -->
+    <footer class="bg-surface pt-16 pb-8 border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-12">
+                
+                <!-- Brand -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center border border-zinc-200">
+                        <iconify-icon icon="solar:book-bookmark-bold-duotone" class="text-zinc-900 text-lg"></iconify-icon>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-zinc-950">서하늘 영어</span>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="flex flex-col sm:flex-row gap-8 sm:gap-12">
+                    <div>
+                        <p class="text-[11px] text-zinc-400 uppercase tracking-widest font-bold mb-1.5">Phone</p>
+                        <a href="tel:010-0000-0000" class="text-[14px] text-zinc-700 font-semibold hover:text-zinc-950 transition-colors">010-0000-0000</a>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-zinc-400 uppercase tracking-widest font-bold mb-1.5">Kakao</p>
+                        <p class="text-[14px] text-zinc-700 font-semibold">seo_haneul</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-zinc-400 uppercase tracking-widest font-bold mb-1.5">Location</p>
+                        <p class="text-[14px] text-zinc-700 font-semibold">대치동 및 협의</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-zinc-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[13px] text-zinc-400 font-medium">© 2024 서하늘 영어. All rights reserved.</p>
+                <div class="flex gap-4 text-zinc-400">
+                    <a href="#" aria-label="KakaoTalk" class="hover:text-zinc-900 transition-colors text-xl"><iconify-icon icon="solar:chat-round-line-bold"></iconify-icon></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- IntersectionObserver Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
